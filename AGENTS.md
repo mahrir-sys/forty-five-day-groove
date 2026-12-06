@@ -30,3 +30,8 @@
 - Release stamps are injected by Vite at build time, so the displayed stamp belongs to the bundle being viewed without introducing caching workers or update polling.
 - Installed apps poll `/api/public/version` (no-store) via `checkForUpdate` in `src/lib/version.ts` and reload once per new version, with a session guard against reload loops.
 - Per-day 'not applicable' marks live in `AppState.na` and are handled only by pure rules in `src/lib/challenge.ts`, so stats, streaks and backups stay consistent.
+- Periods are counted in `AppState.period`; `startNewPeriod` in `src/lib/challenge.ts` is the only way to begin one, so quote sets, backups and the finish celebration stay in step.
+- Daily quotes come in fixed sets of one per day in `src/lib/quotes.ts`, picked by period and day through `quoteFor`; one object holds every language, so a language switch never changes the quote.
+- The period finish (`isPeriodDone`, `periodSummary`) is pure logic; `PeriodFinale.tsx` celebrates once per period start date, and day 45 skips the small milestone sheet.
+- The diploma is drawn on a canvas and wrapped as a one-image PDF in `src/lib/diploma.ts`, synchronously in the click, so it works offline, in any script, and without a PDF library.
+- A cached pep talk is valid only for its date, language and `pepStage`, so text written before today or the period was completed is never shown afterwards.

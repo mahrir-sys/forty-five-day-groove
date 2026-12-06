@@ -20,6 +20,7 @@ function load(): AppState {
       reflections: parsed.reflections ?? {},
       na: parsed.na ?? {},
       firstName: typeof parsed.firstName === "string" ? parsed.firstName.trim().slice(0,60) : "",
+      ...(typeof parsed.period === "number" && Number.isInteger(parsed.period) && parsed.period >= 1 ? { period: parsed.period } : {}),
     };
   } catch {
     return emptyState;

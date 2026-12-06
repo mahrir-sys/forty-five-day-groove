@@ -7,7 +7,9 @@ const input = z.object({
     day: z.number().int().min(0).max(45),
     streak: z.number().int().min(0).max(45),
     firstName: z.string().max(60).nullable(),
-    mood: z.enum(["struggling", "onTrack"]),
+    mood: z.enum(["struggling", "onTrack", "finished"]),
+    // Older installed apps do not send this yet.
+    todayComplete: z.boolean().default(false),
     challenges: z.array(z.object({
       name: z.string().trim().min(1).max(200),
       checkedDays: z.number().int().min(0).max(45),

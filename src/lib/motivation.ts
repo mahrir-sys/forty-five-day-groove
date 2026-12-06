@@ -1,8 +1,8 @@
-import { addDays, dayNumber, isDayComplete, periodStatus, type AppState } from "./challenge";
+import { addDays, dayNumber, isDayComplete, periodNumber, periodStatus, type AppState } from "./challenge";
 import type { Language } from "./i18n";
 
 import { personalText } from './personalization';
-import { QUOTES } from './quotes';
+import { quoteFor } from './quotes';
 
 type Theme = "resolve" | "relationships" | "wellbeing" | "growth";
 type Text = Record<Language, string>;
@@ -74,7 +74,8 @@ export function dailyMotivation(state: AppState, today: string, localHour: numbe
   const challenge = state.challenges[index % state.challenges.length];
   if (!challenge) return null;
   const theme = motivationTheme(challenge.name);
-  const daily = QUOTES[index % QUOTES.length];
+  // Each new period uses the next set of quotes; the quote itself is the same in every language.
+  const daily = quoteFor(periodNumber(state), index);
   const quote = daily ?? quotes[theme][0];
   const celebration = celebrations[index % celebrations.length];
   const yesterday = addDays(today, -1);

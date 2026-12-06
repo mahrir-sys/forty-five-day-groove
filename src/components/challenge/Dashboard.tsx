@@ -9,6 +9,7 @@ import { shouldAutoFocus } from "@/lib/engagement";
 import { settingsCopy } from "@/lib/settings-copy";
 import { useRef } from "react";
 import { DailyMotivation } from "./DailyMotivation";
+import { FinishActions, VictoryScreen } from "./PeriodFinale";
 import { useLanguage } from "@/hooks/use-language";
 import { useEffect, useState, type ReactNode } from "react";
 import { format } from "date-fns";
@@ -24,6 +25,8 @@ import {
   parseISODate,
   reorderChallenge,
   periodStatus,
+  isPeriodDone,
+  startNewPeriod,
   toggleCheck,
   toggleNotApplicable,
   isNotApplicable,
@@ -140,7 +143,7 @@ export function Dashboard({ state, today, update }: Props) {
               update((s) => ({ ...s, challenges: s.challenges.filter((c) => c.id !== id) }))
             }
             onReorder={(activeId, overId) => update((s) => reorderChallenge(s, activeId, overId))}
-            onRestart={() => update((s) => ({ ...s, startDate: today, log: {} }))}
+            onRestart={() => update((s) => startNewPeriod(s, today))}
             onReset={() => update((s) => ({ startDate: null, challenges: [], log: {}, firstName: s.firstName ?? "" }))}
           />
           </div>
@@ -285,10 +288,12 @@ export function Dashboard({ state, today, update }: Props) {
               {selected === today ? t("Dagen är klar. Starkt jobbat!") : t("Hela dagen avklarad!")}
             </p>
           )}
+          {isPeriodDone(state, today) && <FinishActions state={state} today={today} update={update} />}
         </section>
 
         {canCheck && <Reflection state={state} date={selected} update={update} />}
         <CoachingAndMilestones state={state} today={today} />
+        <VictoryScreen state={state} today={today} sound={sound} vibration={vibration} ready={feedbackReady} />
 
         {/* Overview */}
         <section className="mt-10">

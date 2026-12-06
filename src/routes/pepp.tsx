@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { useChallengeStore } from "@/hooks/use-challenge-store";
 import { useLanguage } from "@/hooks/use-language";
 import { generatePep } from "@/lib/pep.functions";
-import { buildPepSummary, pepLevel, PEP_CACHE_KEY, type PepResult } from "@/lib/pep";
+import { buildPepSummary, pepLevel, pepStage, PEP_CACHE_KEY, type PepResult } from "@/lib/pep";
 
 export const Route = createFileRoute("/pepp")({
   head: () => ({
@@ -29,7 +29,7 @@ const copy = {
   fr: { title: "Encouragements", back: "Retour", refresh: "Nouvel encouragement", loading: "Analyse de vos progrès…", tips: "Petits pas", none: "Commencez une période avec des défis pour recevoir des encouragements personnels.", hard: "À soutenir", good: "Ça roule", onWay: "En bonne voie", retry: "Réessayer" },
 } as const;
 
-type Cached = { date: string; language: string; pep: PepResult };
+type Cached = { date: string; language: string; pep: PepResult; stage?: string };
 
 function PepPage() {
   const { language, challengeName } = useLanguage();
@@ -40,6 +40,7 @@ function PepPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const summary = ready ? buildPepSummary(state, today) : null;
+  const stage = summary ? pepStage(summary) : "";
 
   const load = useCallback(async () => {
     const s = ready ? buildPepSummary(state, today) : null;
@@ -49,21 +50,22 @@ function PepPage() {
       const res = await run({ data: { language, summary: s } });
       if (res.pep) {
         setPep(res.pep);
-        try { localStorage.setItem(PEP_CACHE_KEY, JSON.stringify({ date: today, language, pep: res.pep } satisfies Cached)); } catch {}
+        try { localStorage.setItem(PEP_CACHE_KEY, JSON.stringify({ date: today, language, pep: res.pep, stage: pepStage(s) } satisfies Cached)); } catch {}
       } else setError(res.error);
     } catch { setError("Network error."); }
     finally { setLoading(false); }
   }, [ready, state, today, language, run]);
 
-  // One automatic pep talk per logical day and language; the button makes a fresh one.
+  // One automatic pep talk per logical day, language and stage; a talk written before today was
+  // completed (or before the period ended) is replaced. The button makes a fresh one.
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || !stage) return;
     try {
       const cached = JSON.parse(localStorage.getItem(PEP_CACHE_KEY) ?? "null") as Cached | null;
-      if (cached && cached.date === today && cached.language === language) { setPep(cached.pep); return; }
+      if (cached && cached.date === today && cached.language === language && cached.stage === stage) { setPep(cached.pep); return; }
     } catch {}
     void load();
-  }, [ready, today, language]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [ready, today, language, stage]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!ready) return <RoutePanel title={c.title}>{null}</RoutePanel>;
 

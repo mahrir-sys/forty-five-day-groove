@@ -49,3 +49,8 @@
 - [x] Smooth swipe-down for panels and focus mode; filled accent tabs in Settings
 - [x] Per-day N/A for challenges, excluded from stats and streaks
 - Offline mode: cached app shell via guarded /sw.js (done)
+
+- [x] Grand finish on day 45: victory fanfare, haptics, lasting confetti and summary screen
+- [x] Pep talk finish mode and stage-aware cache
+- [x] Diploma PDF export and Start new period under the finished day
+- [x] New quote set for every new period, same quote in all languages

@@ -3,7 +3,7 @@ import type { Language } from "./i18n";
 type Quote = Record<Language, string> & { by: string };
 const q = (by: string, en: string, sv: string, fr: string): Quote => ({ by, en, sv, fr });
 
-/** 45 quotes, one per period day, so no quote repeats within a 45-day period. */
+/** One quote per period day in sets of 45: each new period uses the next set, so a new period shows new quotes. */
 export const QUOTES: Quote[] = [
   q("Aristoteles", "We are what we repeatedly do. Excellence, then, is not an act, but a habit.", "Vi är vad vi gör om och om igen. Excellens är därför inte en handling, utan en vana.", "Nous sommes ce que nous faisons de manière répétée. L’excellence n’est donc pas un acte, mais une habitude."),
   q("Lao Tzu", "A journey of a thousand miles begins with a single step.", "En resa på tusen mil börjar med ett enda steg.", "Un voyage de mille lieues commence par un seul pas."),
@@ -50,4 +50,108 @@ export const QUOTES: Quote[] = [
   q("Paulo Coelho", "One day or day one. You decide.", "En dag, eller dag ett. Du bestämmer.", "Un jour, ou jour un. C’est vous qui décidez."),
   q("Dag Hammarskjöld", "Never measure the height of a mountain until you have reached the top.", "Mät aldrig ett bergs höjd förrän du har nått toppen.", "Ne mesurez jamais la hauteur d’une montagne avant d’avoir atteint le sommet."),
   q("Okänd", "Forty-five days ago you started. Look how far you've come.", "För fyrtiofem dagar sedan började du. Se hur långt du har kommit.", "Il y a quarante-cinq jours, vous avez commencé. Voyez le chemin parcouru."),
+  // Period 2
+  q("Seneca", "It is not because things are difficult that we do not dare; it is because we do not dare that they are difficult.", "Det är inte för att saker är svåra som vi inte vågar; det är för att vi inte vågar som de är svåra.", "Ce n’est pas parce que les choses sont difficiles que nous n’osons pas ; c’est parce que nous n’osons pas qu’elles sont difficiles."),
+  q("Kinesiskt ordspråk", "The best time to plant a tree was twenty years ago. The second best time is now.", "Den bästa tiden att plantera ett träd var för tjugo år sedan. Den näst bästa tiden är nu.", "Le meilleur moment pour planter un arbre était il y a vingt ans. Le deuxième meilleur moment, c’est maintenant."),
+  q("James Clear", "Every action you take is a vote for the type of person you wish to become.", "Varje handling du gör är en röst på den person du vill bli.", "Chaque action que vous accomplissez est un vote pour la personne que vous souhaitez devenir."),
+  q("Marcus Aurelius", "The impediment to action advances action. What stands in the way becomes the way.", "Hindret för handlingen driver handlingen framåt. Det som står i vägen blir vägen.", "L’obstacle à l’action fait avancer l’action. Ce qui barre le chemin devient le chemin."),
+  q("Amelia Earhart", "The most difficult thing is the decision to act; the rest is merely tenacity.", "Det svåraste är beslutet att handla; resten är bara uthållighet.", "Le plus difficile est de décider d’agir ; le reste n’est que de la ténacité."),
+  q("Japanskt ordspråk", "Fall seven times, stand up eight.", "Fall sju gånger, res dig åtta.", "Tombe sept fois, relève-toi huit."),
+  q("Epiktetos", "No great thing is created suddenly.", "Inget stort skapas plötsligt.", "Rien de grand ne se crée soudainement."),
+  q("Walt Disney", "The way to get started is to quit talking and begin doing.", "Sättet att komma igång är att sluta prata och börja göra.", "Pour commencer, il faut arrêter de parler et se mettre à agir."),
+  q("Samuel Johnson", "Great works are performed not by strength but by perseverance.", "Stora verk utförs inte med styrka utan med uthållighet.", "Les grandes œuvres s’accomplissent non par la force, mais par la persévérance."),
+  q("Vincent van Gogh", "Great things are done by a series of small things brought together.", "Stora ting görs av en rad små ting som fogas samman.", "Les grandes choses se font par une série de petites choses réunies."),
+  q("Søren Kierkegaard", "Life can only be understood backwards; but it must be lived forwards.", "Livet kan bara förstås baklänges, men det måste levas framlänges.", "La vie ne peut être comprise qu’en regardant en arrière ; mais elle doit être vécue en regardant en avant."),
+  q("Maya Angelou", "Do the best you can until you know better. Then when you know better, do better.", "Gör så gott du kan tills du vet bättre. När du vet bättre, gör bättre.", "Faites de votre mieux jusqu’à ce que vous en sachiez plus. Et quand vous en savez plus, faites mieux."),
+  q("Thomas Edison", "Many of life's failures are people who did not realize how close they were to success when they gave up.", "Många av livets misslyckanden är människor som inte insåg hur nära framgången de var när de gav upp.", "Beaucoup d’échecs viennent de personnes qui n’ont pas compris à quel point elles étaient proches du succès quand elles ont abandonné."),
+  q("Karin Boye", "Yes, there is goal and meaning in our journey — but it is the path that is worth the effort.", "Nog finns det mål och mening i vår färd — men det är vägen, som är mödan värd.", "Oui, notre voyage a un but et un sens — mais c’est le chemin qui vaut la peine."),
+  q("Friedrich Nietzsche", "He who has a why to live for can bear almost any how.", "Den som har ett varför att leva för uthärdar nästan vilket hur som helst.", "Celui qui a un pourquoi peut supporter presque n’importe quel comment."),
+  q("Viktor Frankl", "When we are no longer able to change a situation, we are challenged to change ourselves.", "När vi inte längre kan förändra en situation utmanas vi att förändra oss själva.", "Lorsque nous ne pouvons plus changer une situation, nous sommes mis au défi de nous changer nous-mêmes."),
+  q("Desmond Tutu", "Do your little bit of good where you are; it's those little bits of good put together that overwhelm the world.", "Gör ditt lilla goda där du är; det är alla små goda gärningar tillsammans som förändrar världen.", "Faites un peu de bien là où vous êtes ; ce sont tous ces petits biens réunis qui transforment le monde."),
+  q("Simone de Beauvoir", "Change your life today. Don't gamble on the future, act now, without delay.", "Förändra ditt liv idag. Satsa inte på framtiden, handla nu, utan dröjsmål.", "Changez votre vie aujourd’hui. Ne pariez pas sur l’avenir, agissez maintenant, sans attendre."),
+  q("Plutarchos", "The mind is not a vessel to be filled, but a fire to be kindled.", "Sinnet är inte ett kärl som ska fyllas, utan en eld som ska tändas.", "L’esprit n’est pas un vase à remplir, mais un feu à allumer."),
+  q("Leonardo da Vinci", "Learning never exhausts the mind.", "Lärandet tröttar aldrig ut sinnet.", "Apprendre n’épuise jamais l’esprit."),
+  q("Marie Curie", "Nothing in life is to be feared, it is only to be understood.", "Ingenting i livet ska fruktas, det ska bara förstås.", "Dans la vie, rien n’est à craindre, tout est à comprendre."),
+  q("Muhammad Ali", "Don't count the days; make the days count.", "Räkna inte dagarna; få dagarna att räknas.", "Ne comptez pas les jours ; faites que les jours comptent."),
+  q("Afrikanskt ordspråk", "If you want to go fast, go alone. If you want to go far, go together.", "Vill du gå fort, gå ensam. Vill du gå långt, gå tillsammans.", "Si tu veux aller vite, marche seul. Si tu veux aller loin, marchons ensemble."),
+  q("Henry David Thoreau", "It's not what you look at that matters, it's what you see.", "Det viktiga är inte vad du tittar på, utan vad du ser.", "Ce qui compte, ce n’est pas ce que l’on regarde, mais ce que l’on voit."),
+  q("John Wooden", "Make each day your masterpiece.", "Gör varje dag till ditt mästerverk.", "Faites de chaque jour votre chef-d’œuvre."),
+  q("Jean-Jacques Rousseau", "Patience is bitter, but its fruit is sweet.", "Tålamodet är bittert, men dess frukt är söt.", "La patience est amère, mais son fruit est doux."),
+  q("Harriet Beecher Stowe", "Never give up, for that is just the place and time that the tide will turn.", "Ge aldrig upp, för det är just där och då som vinden vänder.", "N’abandonnez jamais, car c’est précisément à ce moment-là que le vent tourne."),
+  q("Molière", "The trees that are slow to grow bear the best fruit.", "De träd som växer långsamt bär den bästa frukten.", "Les arbres tardifs sont ceux qui portent les meilleurs fruits."),
+  q("Albert Camus", "In the depth of winter, I finally learned that within me there lay an invincible summer.", "Mitt i vintern lärde jag mig till slut att det inom mig fanns en oövervinnlig sommar.", "Au milieu de l’hiver, j’apprenais enfin qu’il y avait en moi un été invincible."),
+  q("Lao Tzu", "He who conquers others is strong; he who conquers himself is mighty.", "Den som besegrar andra är stark; den som besegrar sig själv är mäktig.", "Celui qui vainc les autres est fort ; celui qui se vainc lui-même est puissant."),
+  q("Platon", "The first and greatest victory is to conquer yourself.", "Den första och största segern är att besegra sig själv.", "La première et la plus grande victoire est de se vaincre soi-même."),
+  q("Ovidius", "Dripping water hollows out stone, not through force but through persistence.", "Droppen urholkar stenen, inte genom kraft utan genom att falla ofta.", "La goutte d’eau creuse la pierre, non par la force, mais par la persévérance."),
+  q("Florence Nightingale", "I attribute my success to this: I never gave or took any excuse.", "Jag tillskriver min framgång detta: jag gav aldrig och tog aldrig emot någon ursäkt.", "J’attribue ma réussite à ceci : je n’ai jamais donné ni accepté d’excuse."),
+  q("Jane Goodall", "What you do makes a difference, and you have to decide what kind of difference you want to make.", "Det du gör spelar roll, och du måste bestämma vilken sorts skillnad du vill göra.", "Ce que vous faites compte, et vous devez décider quel genre de différence vous voulez faire."),
+  q("Wayne Gretzky", "You miss one hundred percent of the shots you don't take.", "Du missar hundra procent av de skott du aldrig tar.", "Vous ratez cent pour cent des tirs que vous ne tentez pas."),
+  q("Ingvar Kamprad", "Most things still remain to be done. A glorious future!", "Det mesta är ännu ogjort. Underbara framtid!", "La plupart des choses restent à faire. Quel avenir magnifique !"),
+  q("Rabindranath Tagore", "You can't cross the sea merely by standing and staring at the water.", "Du kan inte korsa havet bara genom att stå och stirra på vattnet.", "On ne traverse pas la mer en se contentant de regarder l’eau."),
+  q("Ralph Waldo Emerson", "The only person you are destined to become is the person you decide to be.", "Den enda person du är ämnad att bli är den du bestämmer dig för att vara.", "La seule personne que vous êtes destiné à devenir est celle que vous décidez d’être."),
+  q("William James", "Act as if what you do makes a difference. It does.", "Handla som om det du gör spelar roll. Det gör det.", "Agissez comme si ce que vous faites comptait. C’est le cas."),
+  q("Stephen King", "Amateurs sit and wait for inspiration, the rest of us just get up and go to work.", "Amatörer sitter och väntar på inspiration, vi andra reser oss och går till jobbet.", "Les amateurs attendent l’inspiration ; les autres se lèvent et se mettent au travail."),
+  q("Pablo Picasso", "Action is the foundational key to all success.", "Handling är den grundläggande nyckeln till all framgång.", "L’action est la clé fondamentale de tout succès."),
+  q("Louis Pasteur", "Chance favours only the prepared mind.", "Slumpen gynnar bara det förberedda sinnet.", "Le hasard ne favorise que les esprits préparés."),
+  q("Jim Rohn", "Discipline is the bridge between goals and accomplishment.", "Disciplin är bron mellan mål och resultat.", "La discipline est le pont entre les objectifs et leur réalisation."),
+  q("T. S. Eliot", "Only those who will risk going too far can possibly find out how far one can go.", "Bara den som vågar gå för långt kan få veta hur långt det går att gå.", "Seuls ceux qui prennent le risque d’aller trop loin peuvent découvrir jusqu’où l’on peut aller."),
+  q("Ursula K. Le Guin", "It is good to have an end to journey toward; but it is the journey that matters, in the end.", "Det är bra att ha ett mål att resa mot; men det är resan som betyder något till slut.", "Il est bon d’avoir un but vers lequel voyager ; mais c’est le voyage qui compte, à la fin."),
+  // Period 3
+  q("Platon", "The beginning is the most important part of the work.", "Början är den viktigaste delen av arbetet.", "Le commencement est la partie la plus importante de l’ouvrage."),
+  q("Horatius", "He who has begun is half done. Dare to be wise; begin!", "Den som har börjat har gjort hälften. Våga vara vis; börja!", "Qui a commencé a fait la moitié. Ose savoir ; commence !"),
+  q("Franciskus av Assisi", "Start by doing what's necessary; then do what's possible; and suddenly you are doing the impossible.", "Börja med det nödvändiga, gör sedan det möjliga, och plötsligt gör du det omöjliga.", "Commencez par faire le nécessaire, puis ce qui est possible, et soudain vous ferez l’impossible."),
+  q("John Dryden", "We first make our habits, and then our habits make us.", "Först formar vi våra vanor, sedan formar våra vanor oss.", "Nous façonnons d’abord nos habitudes, puis nos habitudes nous façonnent."),
+  q("Annie Dillard", "How we spend our days is, of course, how we spend our lives.", "Hur vi tillbringar våra dagar är förstås hur vi tillbringar våra liv.", "La façon dont nous passons nos journées est, bien sûr, la façon dont nous passons notre vie."),
+  q("Samuel Beckett", "Ever tried. Ever failed. No matter. Try again. Fail again. Fail better.", "Försökt förr. Misslyckats förr. Strunt samma. Försök igen. Misslyckas igen. Misslyckas bättre.", "Déjà essayé. Déjà échoué. Peu importe. Essaie encore. Échoue encore. Échoue mieux."),
+  q("Confucius", "The man who moves a mountain begins by carrying away small stones.", "Den som flyttar ett berg börjar med att bära bort små stenar.", "Celui qui déplace une montagne commence par déplacer de petites pierres."),
+  q("Emily Dickinson", "Forever is composed of nows.", "Evigheten består av många nu.", "L’éternité est faite de maintenant."),
+  q("Epiktetos", "It's not what happens to you, but how you react to it that matters.", "Det är inte vad som händer dig, utan hur du bemöter det som spelar roll.", "Ce qui compte, ce n’est pas ce qui vous arrive, mais la manière dont vous y réagissez."),
+  q("Marcus Aurelius", "Waste no more time arguing about what a good man should be. Be one.", "Slösa inte mer tid på att diskutera hur en god människa bör vara. Var en.", "Ne perds plus de temps à discuter de ce que doit être un homme de bien. Sois-en un."),
+  q("Seneca", "While we are postponing, life speeds by.", "Medan vi skjuter upp rusar livet förbi.", "Pendant que nous remettons à plus tard, la vie passe."),
+  q("Benjamin Franklin", "Well done is better than well said.", "Väl gjort är bättre än väl sagt.", "Bien faire vaut mieux que bien dire."),
+  q("Calvin Coolidge", "Nothing in this world can take the place of persistence.", "Ingenting i den här världen kan ersätta uthållighet.", "Rien au monde ne peut remplacer la persévérance."),
+  q("Frederick Douglass", "If there is no struggle, there is no progress.", "Utan kamp, inga framsteg.", "Sans lutte, il n’y a pas de progrès."),
+  q("Fridtjof Nansen", "The difficult is what takes a little time; the impossible is what takes a little longer.", "Det svåra är det som tar lite tid; det omöjliga är det som tar lite längre.", "Le difficile est ce qui prend un peu de temps ; l’impossible, ce qui en prend un peu plus."),
+  q("Edmund Hillary", "It is not the mountain we conquer, but ourselves.", "Det är inte berget vi besegrar, utan oss själva.", "Ce n’est pas la montagne que nous conquérons, mais nous-mêmes."),
+  q("Roald Amundsen", "Victory awaits him who has everything in order.", "Segern väntar den som har allt i ordning.", "La victoire attend celui qui a tout mis en ordre."),
+  q("Pierre de Coubertin", "The important thing in life is not the triumph but the struggle.", "Det viktiga i livet är inte triumfen utan kampen.", "L’important dans la vie, ce n’est point le triomphe, mais le combat."),
+  q("Mahatma Gandhi", "Strength does not come from physical capacity. It comes from an indomitable will.", "Styrka kommer inte ur fysisk förmåga. Den kommer ur en okuvlig vilja.", "La force ne vient pas des capacités physiques. Elle vient d’une volonté indomptable."),
+  q("Martin Luther King Jr.", "If you can't fly then run, if you can't run then walk, if you can't walk then crawl, but whatever you do you have to keep moving forward.", "Kan du inte flyga, spring; kan du inte springa, gå; kan du inte gå, kryp — men vad du än gör måste du fortsätta framåt.", "Si vous ne pouvez pas voler, courez ; si vous ne pouvez pas courir, marchez ; si vous ne pouvez pas marcher, rampez — mais quoi que vous fassiez, continuez d’avancer."),
+  q("Goethe", "Knowing is not enough; we must apply. Willing is not enough; we must do.", "Det räcker inte att veta, man måste också tillämpa. Det räcker inte att vilja, man måste också göra.", "Il ne suffit pas de savoir, il faut aussi appliquer. Il ne suffit pas de vouloir, il faut aussi agir."),
+  q("Demosthenes", "Small opportunities are often the beginning of great enterprises.", "Små tillfällen är ofta början på stora företag.", "Les petites occasions sont souvent le début de grandes entreprises."),
+  q("Publilius Syrus", "No one knows what he can do until he tries.", "Ingen vet vad han förmår förrän han försöker.", "Nul ne sait ce dont il est capable avant d’avoir essayé."),
+  q("Vergilius", "They can because they think they can.", "De kan, eftersom de tror att de kan.", "Ils peuvent, parce qu’ils croient pouvoir."),
+  q("Michel de Montaigne", "The greatest thing in the world is to know how to belong to oneself.", "Det största i världen är att kunna tillhöra sig själv.", "La plus grande chose du monde, c’est de savoir être à soi."),
+  q("Jean de La Fontaine", "Patience and time do more than strength or passion.", "Tålamod och tid uträttar mer än styrka och raseri.", "Patience et longueur de temps font plus que force ni que rage."),
+  q("Antoine de Saint-Exupéry", "What saves a man is to take a step. Then another step.", "Det som räddar en är att ta ett steg. Och sedan ett steg till.", "Ce qui sauve, c’est de faire un pas. Encore un pas."),
+  q("Albert Schweitzer", "Success is not the key to happiness. Happiness is the key to success.", "Framgång är inte nyckeln till lycka. Lycka är nyckeln till framgång.", "Le succès n’est pas la clé du bonheur. Le bonheur est la clé du succès."),
+  q("Dalai Lama", "Happiness is not something ready-made. It comes from your own actions.", "Lycka är inget färdigt. Den kommer ur dina egna handlingar.", "Le bonheur n’est pas quelque chose de tout fait. Il vient de vos propres actions."),
+  q("Thich Nhat Hanh", "Smile, breathe and go slowly.", "Le, andas och gå långsamt.", "Souriez, respirez et avancez lentement."),
+  q("Buddha", "Drop by drop is the water pot filled.", "Droppe för droppe fylls vattenkrukan.", "Goutte après goutte, la jarre se remplit."),
+  q("Rumi", "As you start to walk on the way, the way appears.", "När du börjar gå på vägen visar sig vägen.", "Dès que vous commencez à marcher, le chemin apparaît."),
+  q("Svenskt ordspråk", "Many small streams make a great river.", "Många bäckar små gör en stor å.", "Les petits ruisseaux font les grandes rivières."),
+  q("Dag Hammarskjöld", "Life only demands from you the strength you possess. Only one feat is possible — not to have run away.", "Livet kräver av dig endast den styrka du äger. Blott en bragd är möjlig — att icke ha flytt.", "La vie n’exige de vous que la force que vous possédez. Un seul exploit est possible : ne pas avoir fui."),
+  q("Helen Keller", "Optimism is the faith that leads to achievement.", "Optimism är tron som leder till framgång.", "L’optimisme est la foi qui mène à la réussite."),
+  q("Eleanor Roosevelt", "You must do the thing you think you cannot do.", "Du måste göra det du tror att du inte kan.", "Vous devez faire ce que vous pensez ne pas pouvoir faire."),
+  q("Babe Ruth", "It's hard to beat a person who never gives up.", "Det är svårt att besegra den som aldrig ger upp.", "Il est difficile de battre quelqu’un qui n’abandonne jamais."),
+  q("Billie Jean King", "Champions keep playing until they get it right.", "Mästare fortsätter spela tills det blir rätt.", "Les champions continuent de jouer jusqu’à réussir."),
+  q("Michael Jordan", "I've failed over and over and over again in my life. And that is why I succeed.", "Jag har misslyckats om och om igen i mitt liv. Och det är därför jag lyckas.", "J’ai échoué encore et encore dans ma vie. Et c’est pour cela que je réussis."),
+  q("Ingemar Stenmark", "I don't know much about luck, only that the more I train, the luckier I get.", "Jag vet inte mycket om tur, bara att ju mer jag tränar desto mer tur har jag.", "Je ne sais pas grand-chose de la chance, seulement que plus je m’entraîne, plus j’en ai."),
+  q("Haruki Murakami", "Pain is inevitable. Suffering is optional.", "Smärta är oundviklig. Lidande är valfritt.", "La douleur est inévitable. La souffrance est facultative."),
+  q("Paulo Coelho", "When you want something, all the universe conspires in helping you to achieve it.", "När du vill något, samverkar hela universum för att hjälpa dig att nå det.", "Quand on veut une chose, tout l’univers conspire à nous permettre de la réaliser."),
+  q("J.R.R. Tolkien", "It's the job that's never started as takes longest to finish.", "Det är jobbet som aldrig påbörjas som tar längst tid att avsluta.", "C’est le travail jamais commencé qui est le plus long à terminer."),
+  q("Seneca", "Every new beginning comes from some other beginning's end.", "Varje ny början kommer ur slutet på en annan början.", "Tout nouveau commencement naît de la fin d’un autre commencement."),
+  q("Nelson Mandela", "After climbing a great hill, one only finds that there are many more hills to climb.", "När man har bestigit ett högt berg upptäcker man bara att det finns många fler berg att bestiga.", "Après avoir gravi une haute colline, on découvre seulement qu’il reste beaucoup d’autres collines à gravir."),
 ];
+
+/** Quotes in one period, one per day. */
+export const QUOTES_PER_PERIOD = 45;
+/** Number of complete quote sets; later periods start over from the first set. */
+export const QUOTE_SETS = Math.floor(QUOTES.length / QUOTES_PER_PERIOD);
+
+/** The quote for a period (1 = first) and a zero-based day; the same object for every language. */
+export function quoteFor(period: number, dayIndex: number): Quote | undefined {
+  const set = (Math.max(1, Math.floor(period)) - 1) % QUOTE_SETS;
+  const day = ((Math.floor(dayIndex) % QUOTES_PER_PERIOD) + QUOTES_PER_PERIOD) % QUOTES_PER_PERIOD;
+  return QUOTES[set * QUOTES_PER_PERIOD + day];
+}

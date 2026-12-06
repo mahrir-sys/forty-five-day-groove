@@ -49,7 +49,7 @@ export function CoachingAndMilestones({state,today}:{state:AppState;today:string
  },[state,today]);
  const reached=milestone(state,today);
  useEffect(()=>{
-  if(!reached)return;
+  if(!reached||reached===45)return; // day 45 has its own finish celebration (PeriodFinale)
   const key=`45days:milestone:${state.startDate}:${reached}`;
   try{if(localStorage.getItem(key))return;localStorage.setItem(key,'1');}catch{}
   setMilestoneDay(reached);void celebrate(true);

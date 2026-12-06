@@ -9,7 +9,8 @@ describe("version check", () => {
     expect(needsUpdate("a", "")).toBe(false);
     expect(needsUpdate("a", undefined)).toBe(false);
   });
-  it("has 45 unique quotes so none repeats in a period", () => {
-    expect(new Set(QUOTES.map(q => q.en)).size).toBe(45);
+  it("has three full sets of 45 unique quotes", () => {
+    expect(QUOTES.length).toBe(135);
+    for (const language of ["en", "sv", "fr"] as const) expect(new Set(QUOTES.map(q => q[language])).size).toBe(135);
   });
 });

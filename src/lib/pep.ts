@@ -1,7 +1,9 @@
-import { addDays, computeChallengeStats, computeStats, dayNumber, type AppState } from "./challenge";
+import { addDays, computeChallengeStats, computeStats, dayNumber, isDayComplete, isPeriodDone, type AppState } from "./challenge";
 
 export type PepChallenge = { name: string; checkedDays: number; elapsedDays: number; percent: number; currentStreak: number; missedLast7: number };
-export type PepSummary = { day: number; streak: number; firstName: string | null; mood: "struggling" | "onTrack"; challenges: PepChallenge[] };
+export type PepSummary = {
+  day: number; streak: number; firstName: string | null; /** "finished" once the whole period is done; todayComplete tells the coach nothing is left to do today. */
+  mood: "struggling" | "onTrack" | "finished"; todayComplete: boolean; challenges: PepChallenge[] };
 export type PepResult = { headline: string; message: string; tips: string[] };
 
 /** Below this completion rate (or 3+ misses in the last 7 days) a challenge counts as hard. */
@@ -30,8 +32,14 @@ export function buildPepSummary(state: AppState, today: string): PepSummary | nu
     }
     return { name: s.name.slice(0, 200), checkedDays: s.checkedDays, elapsedDays: s.elapsedDays, percent: s.percent, currentStreak: s.currentStreak, missedLast7 };
   });
-  const mood = challenges.some(isStruggling) ? "struggling" : "onTrack";
-  return { day, streak: computeStats(state, today).streak, firstName: state.firstName?.trim() || null, mood, challenges };
+  const finished = isPeriodDone(state, today);
+  const mood = finished ? "finished" : challenges.some(isStruggling) ? "struggling" : "onTrack";
+  return { day, streak: computeStats(state, today).streak, firstName: state.firstName?.trim() || null, mood, todayComplete: finished || isDayComplete(state, today), challenges };
+}
+
+/** A saved pep talk only fits the stage it was written for: it is rewritten when today gets completed or the period ends. */
+export function pepStage(summary: PepSummary): string {
+  return `${summary.mood}:${summary.todayComplete ? "done" : "open"}`;
 }
 
 export type PepLevel = "strong" | "onWay" | "hard";

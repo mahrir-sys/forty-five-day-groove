@@ -28,22 +28,56 @@ export function soundPlan(profile: SoundProfile, final: boolean): Note[] {
 }
 
 let audio: AudioContext | undefined;
-export function checkFeedback(sound: boolean, vibration: boolean, final: boolean, profile: SoundProfile = 'harmonic') {
-  if (vibration && typeof navigator.vibrate === 'function') navigator.vibrate(final ? [50, 60, 100] : 50);
-  if (!sound) return;
+function play(notes: Note[], delay = 0) {
   try {
     audio ??= new AudioContext();
     void audio.resume();
     const context = audio;
-    for (const note of soundPlan(profile, final)) {
+    for (const note of notes) {
       const oscillator = context.createOscillator(); const gain = context.createGain();
-      const start = context.currentTime + note.at;
+      const start = context.currentTime + delay + note.at;
       oscillator.type = note.wave;
       oscillator.frequency.value = note.frequency;
       gain.gain.setValueAtTime(.0001, start); gain.gain.exponentialRampToValueAtTime(note.volume, start + .01); gain.gain.exponentialRampToValueAtTime(.0001, start + note.length);
       oscillator.connect(gain); gain.connect(context.destination); oscillator.start(start); oscillator.stop(start + note.length + .05);
     }
   } catch { /* Unsupported or blocked audio must never block a check. */ }
+}
+export function checkFeedback(sound: boolean, vibration: boolean, final: boolean, profile: SoundProfile = 'harmonic') {
+  if (vibration && typeof navigator.vibrate === 'function') navigator.vibrate(final ? [50, 60, 100] : 50);
+  if (sound) play(soundPlan(profile, final));
+}
+
+/** Period-finish fanfare: two rising calls, then F-G-C chords ending on a long, wide C major. About five seconds. */
+export function victoryPlan(): Note[] {
+  const call = (notes: number[], at: number, last: number) => notes.map((f, i) => tone(f, at + i * .15, i === notes.length - 1 ? last : .16, 'triangle', .05));
+  const chord = (notes: number[], at: number, length: number) => notes.map(f => tone(f, at, length, 'sine', .03));
+  return [
+    ...call([392, 523.25, 659.25, 783.99], 0, .5),
+    ...call([523.25, 659.25, 783.99, 1046.5], 1, .6),
+    ...chord([349.23, 440, 523.25, 698.46], 2.1, .45),
+    ...chord([392, 493.88, 587.33, 783.99], 2.55, .45),
+    ...chord([261.63, 523.25, 659.25, 783.99, 1046.5, 1318.51], 3, 1.9),
+  ];
+}
+/** Big finish for the whole period; starts after the day's own last-check sound. */
+export function victoryFeedback(sound: boolean, vibration: boolean) {
+  if (vibration && typeof navigator.vibrate === 'function') navigator.vibrate([80, 60, 80, 60, 80, 60, 400]);
+  if (sound) play(victoryPlan(), 1.2);
+}
+/** About four seconds of confetti from both sides of the screen. */
+export async function celebrateFinale() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const { default: confetti } = await import('canvas-confetti');
+  const colors = ['#ff8a2a', '#ffc247', '#ffd700', '#fff3d6', '#ff5e3a'];
+  const base = { colors, zIndex: 200, disableForReducedMotion: true };
+  void confetti({ ...base, particleCount: 160, spread: 110, startVelocity: 55, origin: { y: .7 } });
+  let shots = 0;
+  const timer = window.setInterval(() => {
+    void confetti({ ...base, particleCount: 45, angle: 60, spread: 70, origin: { x: 0, y: .75 } });
+    void confetti({ ...base, particleCount: 45, angle: 120, spread: 70, origin: { x: 1, y: .75 } });
+    if (++shots >= 14) window.clearInterval(timer);
+  }, 280);
 }
 export async function celebrate(big = false) {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;

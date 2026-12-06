@@ -6,6 +6,15 @@ export type Release = { version: string; date: string; changes: Record<Language,
 
 export const RELEASES: Release[] = [
   {
+    version: "1.9.0",
+    date: "2026-12-06",
+    changes: {
+      en: ["Grand finish on day 45: victory fanfare, vibration, lasting confetti and a summary of your journey", "Export a diploma as PDF when the period is done", "Start new period button under the finished day", "New daily quotes in every new period", "Pep talk: celebrates the finish and no longer gives tips for challenges already done today"],
+      sv: ["Storslagen målgång dag 45: segerfanfar, vibration, långt konfettiregn och en sammanfattning av din resa", "Exportera diplom som PDF när perioden är klar", "Knappen Starta ny period under den avklarade dagen", "Nya dagliga citat i varje ny period", "Pepp: firar målgången och ger inte längre tips för utmaningar som redan är avbockade idag"],
+      fr: ["Grande arrivée au jour 45 : fanfare de victoire, vibration, longue pluie de confettis et résumé de votre parcours", "Exportez un diplôme en PDF quand la période est terminée", "Bouton Commencer une nouvelle période sous la journée accomplie", "De nouvelles citations quotidiennes à chaque nouvelle période", "Encouragements : célèbre l’arrivée et ne donne plus de conseils pour les défis déjà validés aujourd’hui"],
+    },
+  },
+  {
     version: "1.8.3",
     date: "2026-11-14",
     changes: {

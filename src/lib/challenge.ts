@@ -18,6 +18,8 @@ export type AppState = {
   reflections?: Record<string, string>;
   /** date -> ids of challenges marked not applicable that day (excluded from stats). */
   na?: Record<string, string[]>;
+  /** Which 45-day period this is (1 = the first). Missing in data saved before periods were counted. */
+  period?: number | undefined;
 };
 
 /** Startläget innan användaren har skapat något. */
@@ -252,4 +254,52 @@ export function reorderChallenge(state: AppState, activeId: string, overId: stri
   if (!moved) return state;
   challenges.splice(to, 0, moved);
   return { ...state, challenges };
+}
+
+/** Which period the user is on; data saved before periods were counted is period 1. */
+export function periodNumber(state: AppState): number {
+  const n = state.period;
+  return typeof n === "number" && Number.isInteger(n) && n >= 1 ? n : 1;
+}
+
+/** Starts a new period today: challenges, name and reflections stay; checks and skips are cleared; the period count goes up. */
+export function startNewPeriod(state: AppState, today: string): AppState {
+  return { ...state, startDate: today, log: {}, na: {}, period: periodNumber(state) + 1 };
+}
+
+/** The period is done once its last day is fully checked, or the last day has passed. */
+export function isPeriodDone(state: AppState, today: string): boolean {
+  if (!state.startDate || state.challenges.length === 0) return false;
+  const n = dayNumber(state.startDate, today);
+  if (n > TOTAL_DAYS) return true;
+  return n === TOTAL_DAYS && isDayComplete(state, today);
+}
+
+export type PeriodSummary = {
+  start: string;
+  end: string;
+  completedDays: number;
+  /** Share of all possible checks that were done, 0..100 */
+  percent: number;
+  totalChecks: number;
+  /** Longest run of fully completed days */
+  bestStreak: number;
+  challenges: ChallengeStats[];
+};
+
+/** Result of the whole period up to today (at most day 45), for the finish screen and the diploma. */
+export function periodSummary(state: AppState, today: string): PeriodSummary | null {
+  if (!state.startDate) return null;
+  const start = state.startDate;
+  const stats = computeStats(state, today);
+  let totalChecks = 0;
+  let bestStreak = 0;
+  let run = 0;
+  for (let n = 1; n <= stats.currentDay; n++) {
+    const date = addDays(start, n - 1);
+    totalChecks += dayProgress(state, date).done;
+    run = isDayComplete(state, date) ? run + 1 : 0;
+    bestStreak = Math.max(bestStreak, run);
+  }
+  return { start, end: endDate(start), completedDays: stats.completedDays, percent: stats.percent, totalChecks, bestStreak, challenges: computeChallengeStats(state, today) };
 }
