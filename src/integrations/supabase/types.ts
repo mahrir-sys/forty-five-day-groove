@@ -19,21 +19,22 @@ export type Database = {
           id: string
           owner_hash: string
           read_token: string
-          snapshot: Json
+          snapshot: NonNullable<Json>
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           id: string
           owner_hash: string
           read_token: string
-          snapshot?: Json
+          snapshot?: NonNullable<Json>
           updated_at?: string
         }
         Update: {
           id?: string
           owner_hash?: string
           read_token?: string
-          snapshot?: Json
+          snapshot?: NonNullable<Json>
           updated_at?: string
         }
         Relationships: []
@@ -57,6 +58,7 @@ export type Database = {
           timezone: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auth: string
           challenge_count?: number
@@ -99,19 +101,20 @@ export type Database = {
         Row: {
           created_at: string
           id: number
-          private_jwk: Json
+          private_jwk: NonNullable<Json>
           public_key: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: number
-          private_jwk: Json
+          private_jwk: NonNullable<Json>
           public_key: string
         }
         Update: {
           created_at?: string
           id?: number
-          private_jwk?: Json
+          private_jwk?: NonNullable<Json>
           public_key?: string
         }
         Relationships: []
@@ -124,6 +127,7 @@ export type Database = {
           request_count: number
           usage_date: string
         }
+        ComputedFields: never
         Insert: {
           id?: boolean
           paused_message?: string | null
@@ -145,7 +149,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      claim_translation_request: { Args: never; Returns: string }
+      claim_translation_request: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       read_partner_status: { Args: { token: string }; Returns: Json }
     }
     Enums: {
