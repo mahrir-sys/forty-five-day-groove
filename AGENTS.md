@@ -35,3 +35,5 @@
 - The period finish (`isPeriodDone`, `periodSummary`) is pure logic; `PeriodFinale.tsx` celebrates once per period start date, and day 45 skips the small milestone sheet.
 - The diploma is drawn on a canvas and wrapped as a one-image PDF in `src/lib/diploma.ts`, synchronously in the click, so it works offline, in any script, and without a PDF library.
 - A cached pep talk is valid only for its date, language and `pepStage`, so text written before today or the period was completed is never shown afterwards.
+
+- App sharing lives in `AppShare.tsx` and encodes only the canonical public app URL locally; never include preview origins or personal progress in its QR code.

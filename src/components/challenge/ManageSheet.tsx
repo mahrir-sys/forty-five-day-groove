@@ -32,6 +32,7 @@ import { ChallengeRow } from "./ChallengeRow";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 import { FeedbackControls } from './DailyExtras';
+import { AppShare } from "./AppShare";
 import { BackupControls } from './BackupControls';
 import { settingsCopy } from '@/lib/settings-copy';
 import type { AppState } from '@/lib/challenge';
@@ -82,6 +83,7 @@ export function ManageSheet({ challenges, onAdd, onRename, onRemove, onReorder, 
         <div className="mt-5"><label htmlFor="settings-name" className="text-sm text-muted-foreground">{copy.name}</label><form className="mt-2 flex gap-2" onSubmit={e=>{e.preventDefault();onName(nameDraft.trim());setNameSaved(true);}}><Input id="settings-name" autoComplete="given-name" maxLength={60} value={nameDraft} onChange={e=>{setNameDraft(e.target.value);setNameSaved(false);}} onBlur={()=>{if(nameDraft.trim()!==(state.firstName??'')){onName(nameDraft.trim());setNameSaved(true);}}} /><Button type="submit" variant="secondary">{nameSaved?copy.saved:copy.save}</Button></form></div>
         <FeedbackControls sound={sound} vibration={vibration} setSound={setSound} setVibration={setVibration} profile={soundProfile} setProfile={setSoundProfile} />
         <BackupControls state={state} today={today} sound={sound} vibration={vibration} soundProfile={soundProfile} onRestore={onRestore} />
+        <AppShare />
         </TabsContent>
         <TabsContent value="challenges">
         <p className="mt-4 text-sm text-muted-foreground">{t("Lägg till eller ta bort. Ändringar gäller alla dagar.")}</p>

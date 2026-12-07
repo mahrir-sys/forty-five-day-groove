@@ -6,6 +6,15 @@ export type Release = { version: string; date: string; changes: Record<Language,
 
 export const RELEASES: Release[] = [
   {
+    version: "1.9.1",
+    date: "2026-12-07",
+    changes: {
+      en: ["Share the app from Settings with a QR code, share link and copy link"],
+      sv: ["Dela appen från Inställningar med QR-kod, dela länk och kopiera länk"],
+      fr: ["Partagez l’app depuis les Paramètres avec un QR code, le partage ou la copie du lien"],
+    },
+  },
+  {
     version: "1.9.0",
     date: "2026-12-06",
     changes: {
